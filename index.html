@@ -1,0 +1,34 @@
+// website-test.js
+// Run: node website-test.js https://example.com
+
+const https = require("node:https");
+const http = require("node:http");
+
+const url = process.argv[2];
+if (!url) {
+  console.error("Usage: node website-test.js <website-url>");
+  process.exit(1);
+}
+
+const client = url.startsWith("https://") ? https : http;
+const start = Date.now();
+
+client
+  .get(url, (response) => {
+    const responseTime = Date.now() - start;
+
+    console.log("Website:", url);
+    console.log("Status:", response.statusCode);
+    console.log("Response time:", `${responseTime} ms`);
+    console.log(
+      "Working:",
+      response.statusCode >= 200 && response.statusCode < 400 ? "YES" : "NO"
+    );
+
+    response.resume();
+  })
+  .on("error", (error) => {
+    console.log("Website:", url);
+    console.log("Working: NO");
+    console.error("Error:", error.message);
+  });
