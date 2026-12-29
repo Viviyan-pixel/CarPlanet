@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="CarPlanet brings a little future to every car wash. Find your shine this holiday season."
+      content="CAR PLANET brings a brighter clean to every drive. Explore car washing and detailing in Panipat."
     />
     <meta name="theme-color" content="#0b1113" />
-    <title>CarPlanet — A brighter kind of car wash</title>
+    <title>CAR PLANET — Car Wash & Detailing in Panipat</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -109,10 +109,11 @@
       }
 
       .brand-mark {
-        display: grid;
+        display: flex;
         width: 35px;
         height: 35px;
-        place-items: center;
+        align-items: center;
+        justify-content: center;
         border-radius: 11px;
         background: var(--accent);
         color: var(--accent-ink);
@@ -679,6 +680,270 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      .topbar {
+        background: var(--header);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+      }
+
+      .service-card,
+      .holiday-art,
+      .theme-toggle,
+      .button-secondary,
+      .booking-form,
+      .gallery-card {
+        border: 1px solid rgb(255 255 255 / 18%);
+        background-color: rgb(255 255 255 / 7%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), var(--shadow);
+        backdrop-filter: blur(18px) saturate(145%);
+        -webkit-backdrop-filter: blur(18px) saturate(145%);
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-card h3 {
+        margin-top: 30px;
+      }
+
+      .service-card .button {
+        align-self: flex-start;
+        min-height: 42px;
+        margin-top: auto;
+        padding-inline: 15px;
+        font-size: 0.8rem;
+      }
+
+      .service-grid {
+        align-items: stretch;
+      }
+
+      .booking-wrap {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .booking-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .booking-form label {
+        display: grid;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .booking-form label:first-child,
+      .booking-form .form-actions,
+      .booking-form .booking-result,
+      .booking-form .booking-note,
+      .booking-form .instagram-link {
+        grid-column: 1 / -1;
+      }
+
+      .booking-form select,
+      .booking-form input {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgb(8 15 16 / 72%);
+        color: var(--text);
+        font: inherit;
+      }
+
+      .booking-form option {
+        background: #111a1c;
+        color: #f4f7f2;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 3px;
+      }
+
+      .booking-result {
+        min-height: 1.5em;
+        margin: 0;
+        color: var(--accent);
+        font-size: 0.86rem;
+      }
+
+      .booking-note {
+        display: none;
+        margin: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+      }
+
+      .booking-note.is-visible {
+        display: block;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .gallery-card {
+        position: relative;
+        min-height: 300px;
+        overflow: hidden;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #1d3832, #0d1719);
+      }
+
+      .gallery-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 450ms ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-card::after {
+        position: absolute;
+        inset: 25% 0 0;
+        background: linear-gradient(transparent, rgb(5 10 11 / 88%));
+        content: "";
+      }
+
+      .gallery-caption {
+        position: absolute;
+        z-index: 1;
+        right: 18px;
+        bottom: 17px;
+        left: 18px;
+        color: #fff;
+      }
+
+      .gallery-caption strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+      }
+
+      .gallery-caption span {
+        color: rgb(255 255 255 / 75%);
+        font-size: 0.78rem;
+      }
+
+      .gallery-disclaimer {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .instagram-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 760px) {
+        .booking-wrap {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .menu-toggle {
+          display: inline-grid;
+          place-items: center;
+        }
+
+        .nav {
+          position: relative;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% - 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 0;
+          padding: 8px;
+          border: 1px solid var(--line);
+          border-radius: 0 0 16px 16px;
+          background: var(--header);
+          backdrop-filter: blur(18px);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+        }
+
+        .nav-links a,
+        .nav-links a:last-child {
+          display: block;
+          padding: 11px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-card {
+          min-height: 250px;
+        }
+
+        .booking-form {
+          grid-template-columns: 1fr;
+          padding: 16px;
+        }
+
+        .booking-form label,
+        .booking-form label:first-child,
+        .booking-form .form-actions,
+        .booking-form .booking-result,
+        .booking-form .booking-note,
+        .booking-form .instagram-link {
+          grid-column: 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -686,12 +951,14 @@
       <nav class="nav shell" aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="CarPlanet home">
           <span class="brand-mark" aria-hidden="true">C<span style="color: var(--green)">P</span></span>
-          <span>CAR<em>PLANET</em></span>
+          <span>CAR <em>PLANET</em></span>
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
           <a href="#services">Wash menu</a>
-          <a href="#holiday">Holiday edit</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#booking">Book a visit</a>
         </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
         <button
           class="theme-toggle"
           id="theme-toggle"
@@ -707,71 +974,127 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <span class="snowflake" aria-hidden="true">✳</span>
-        <span class="snowflake" aria-hidden="true">✦</span>
-        <span class="snowflake" aria-hidden="true">❄</span>
-        <span class="snowflake" aria-hidden="true">✧</span>
-        <span class="snowflake" aria-hidden="true">✳</span>
         <div class="hero-content shell">
-          <div class="eyebrow">The next generation of clean <span class="holiday-tag">✦ Holiday edit</span></div>
-          <h1 id="hero-title">A brighter<br />kind of <span>car wash.</span></h1>
+          <div class="eyebrow">Car wash & detailing <span class="holiday-tag">Panipat · 132103</span></div>
+          <h1 id="hero-title">Your drive,<br />with a fresh <span>start.</span></h1>
           <p class="hero-copy">
-            Your everyday drive deserves a little out-of-this-world care. Pull in, power down, and leave the shine to us.
+            From a quick exterior refresh to a cabin reset, CAR PLANET brings thoughtful car care to every kind of ride in Panipat.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#services">Explore the wash menu <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#holiday">Enter the holiday edit <span aria-hidden="true">✦</span></a>
+            <a class="button button-primary" href="#services">Explore car care <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#booking">Plan your visit <span aria-hidden="true">✦</span></a>
           </div>
-          <div class="hero-note"><span aria-hidden="true">✧</span> Good clean energy, from driveway to starlight.</div>
+          <div class="hero-note"><span aria-hidden="true">✧</span> Local car care, made for Panipat roads.</div>
         </div>
       </section>
 
       <div class="intro-strip">
         <div class="intro-inner shell">
-          <strong>For every ride. Every season.</strong>
-          <span class="intro-accent"><span aria-hidden="true">✦</span> A little extra sparkle for the holidays</span>
+          <strong>CAR PLANET · PANIPAT</strong>
+          <span class="intro-accent"><span aria-hidden="true">✦</span> A clean for every car, every day</span>
         </div>
       </div>
 
       <section class="section shell" id="services" aria-labelledby="services-title">
         <div class="section-heading">
           <div>
-            <div class="eyebrow">Find your fresh</div>
-            <h2 id="services-title">Your car's reset<br />starts here.</h2>
+            <div class="eyebrow">The wash menu</div>
+            <h2 id="services-title">Choose your<br />kind of clean.</h2>
           </div>
-          <p>From a quick refresh to a full-on glow-up, find the clean that fits your kind of drive.</p>
+          <p>Pick a starting point for your car. Tell us what you drive and we’ll help match the right care.</p>
         </div>
         <div class="service-grid">
           <article class="service-card">
             <span class="service-number">01</span>
-            <h3>Quick Shine</h3>
-            <p>A feel-good exterior refresh to get you back on the road looking sharp.</p>
+            <h3>Exterior Refresh</h3>
+            <p>A careful exterior wash to lift everyday dust and bring back a clean, confident shine.</p>
+            <button class="button button-secondary choose-service" data-service="Exterior Refresh" type="button">Choose this wash <span aria-hidden="true">↗</span></button>
           </article>
           <article class="service-card">
             <span class="service-number">02</span>
             <h3>Interior Reset</h3>
-            <p>Give your cabin some love and make every mile feel like a fresh start.</p>
+            <p>Freshen up the cabin with a thoughtful clean for the spaces you spend every drive in.</p>
+            <button class="button button-secondary choose-service" data-service="Interior Reset" type="button">Choose this wash <span aria-hidden="true">↗</span></button>
           </article>
           <article class="service-card">
             <span class="service-number">03</span>
-            <h3>The Full Orbit</h3>
-            <p>Inside and out, bring your whole ride back into its own orbit.</p>
+            <h3>Complete Care</h3>
+            <p>Pair an exterior wash with interior care for a full inside-and-out refresh.</p>
+            <button class="button button-secondary choose-service" data-service="Complete Care" type="button">Choose this wash <span aria-hidden="true">↗</span></button>
           </article>
         </div>
       </section>
 
-      <section class="holiday" id="holiday" aria-labelledby="holiday-title">
-        <div class="holiday-inner shell">
-          <div class="holiday-copy">
-            <div class="eyebrow">A little seasonal magic</div>
-            <h2 id="holiday-title">Sleigh the season.<br />Shine on the way.</h2>
-            <p>
-              Frosty mornings, festive lights, and a car that catches every sparkle. Get holiday-ready with a clean that feels merry and bright.
-            </p>
-            <a class="button button-primary" href="#services">Find your holiday shine <span aria-hidden="true">↗</span></a>
+      <section class="section shell" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">The CAR PLANET mood</div>
+            <h2 id="gallery-title">Made for the<br />love of the drive.</h2>
           </div>
-          <div class="holiday-art" role="img" aria-label="A polished car ready for a holiday night drive">
-            <span class="holiday-stamp" aria-hidden="true">✦</span>
+          <p>Every car has its own character. Here’s a little inspiration for your next clean.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Sleek car ready for a fresh exterior wash" loading="lazy" />
+            <div class="gallery-caption"><strong>Everyday shine</strong><span>Ready for the next mile</span></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Sports car with a glossy finish" loading="lazy" />
+            <div class="gallery-caption"><strong>Details matter</strong><span>Care in every curve</span></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Premium car on a scenic road" loading="lazy" />
+            <div class="gallery-caption"><strong>Drive with pride</strong><span>CAR PLANET, Panipat</span></div>
+          </article>
+        </div>
+        <p class="gallery-disclaimer">Illustrative car photos from Unsplash; these do not represent CAR PLANET customer vehicles or completed work.</p>
+      </section>
+
+      <section class="holiday" id="booking" aria-labelledby="booking-title">
+        <div class="holiday-inner shell booking-wrap">
+          <div class="holiday-copy">
+            <div class="eyebrow">Plan your visit</div>
+            <h2 id="booking-title">Your next clean<br />starts with a plan.</h2>
+            <p>
+              Choose a service and a preferred time. We’ll prepare a booking note you can send directly to CAR PLANET on Instagram.
+            </p>
+            <form class="booking-form" id="booking-form">
+              <label for="booking-service">Wash service
+                <select id="booking-service" name="service" required>
+                  <option value="Exterior Refresh">Exterior Refresh</option>
+                  <option value="Interior Reset">Interior Reset</option>
+                  <option value="Complete Care">Complete Care</option>
+                </select>
+              </label>
+              <label for="vehicle-type">Vehicle
+                <select id="vehicle-type" name="vehicle" required>
+                  <option value="Hatchback">Hatchback</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="SUV / MUV">SUV / MUV</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label for="visit-date">Preferred date
+                <input id="visit-date" name="date" type="date" required />
+              </label>
+              <label for="visit-time">Preferred time
+                <select id="visit-time" name="time" required>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Prepare booking note <span aria-hidden="true">↗</span></button>
+                <button class="button button-secondary" id="copy-booking" type="button" hidden>Copy note</button>
+              </div>
+              <p class="booking-result" id="booking-result" aria-live="polite"></p>
+              <p class="booking-note" id="booking-note"></p>
+              <a class="instagram-link" id="instagram-send" href="https://www.instagram.com/car_planet_panipat/" target="_blank" rel="noopener noreferrer" hidden>Send it to @car_planet_panipat on Instagram ↗</a>
+            </form>
+          </div>
+          <div class="holiday-art" role="img" aria-label="A polished car ready for a wash">
+            <span class="holiday-stamp" aria-hidden="true">CP</span>
           </div>
         </div>
       </section>
@@ -781,10 +1104,10 @@
       <div class="footer-inner shell">
         <a class="brand" href="#top" aria-label="CarPlanet, back to top">
           <span class="brand-mark" aria-hidden="true">C<span style="color: var(--green)">P</span></span>
-          <span>CAR<em>PLANET</em></span>
+          <span>CAR <em>PLANET</em></span>
         </a>
         <span>© <span id="year"></span> CarPlanet. Shine on.</span>
-        <span class="footer-note"><span aria-hidden="true">✦</span> Made for the merry miles.</span>
+        <span class="footer-note"><span aria-hidden="true">✦</span> Car wash & detailing · Panipat 132103</span>
       </div>
     </footer>
 
@@ -793,6 +1116,8 @@
       const toggle = document.getElementById("theme-toggle");
       const icon = document.getElementById("theme-icon");
       const label = document.getElementById("theme-label");
+      const navLinks = document.getElementById("nav-links");
+      const menuToggle = document.getElementById("menu-toggle");
 
       let savedTheme = null;
       try {
@@ -825,6 +1150,75 @@
       });
 
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        menuToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          menuToggle.textContent = "☰";
+        }
+      });
+
+      const bookingForm = document.getElementById("booking-form");
+      const bookingService = document.getElementById("booking-service");
+      const bookingNote = document.getElementById("booking-note");
+      const bookingResult = document.getElementById("booking-result");
+      const copyBooking = document.getElementById("copy-booking");
+      const instagramSend = document.getElementById("instagram-send");
+      const visitDate = document.getElementById("visit-date");
+      let noteText = "";
+      const today = new Date();
+      today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      visitDate.min = today.toISOString().slice(0, 10);
+
+      document.querySelectorAll(".choose-service").forEach((button) => {
+        button.addEventListener("click", () => {
+          bookingService.value = button.dataset.service;
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("visit-date").focus({ preventScroll: true });
+        });
+      });
+
+      document.querySelectorAll(".gallery-card img").forEach((image) => {
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        });
+      });
+
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!bookingForm.reportValidity()) return;
+
+        const formData = new FormData(bookingForm);
+        const date = new Date(`${formData.get("date")}T12:00:00`).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        noteText = `Hi CAR PLANET! I'd like to plan a ${formData.get("service")} for my ${formData.get("vehicle")} in Panipat. Preferred date: ${date}; time: ${formData.get("time")}. Please confirm availability and pricing.`;
+        bookingNote.textContent = noteText;
+        bookingNote.classList.add("is-visible");
+        bookingResult.textContent = "Your note is ready. Send it to CAR PLANET to confirm availability and pricing.";
+        copyBooking.hidden = false;
+        instagramSend.hidden = false;
+      });
+
+      copyBooking.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(noteText);
+          bookingResult.textContent = "Copied. Open Instagram and send your note to @car_planet_panipat.";
+        } catch {
+          bookingResult.textContent = "Select and copy the note above, then send it to @car_planet_panipat on Instagram.";
+        }
+      });
     </script>
   </body>
 </html>
