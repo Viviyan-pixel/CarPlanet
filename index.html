@@ -1,3 +1,947 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CAR PLANET Panipat buys, sells, and exchanges quality pre-owned cars. Explore current vehicles and visit us on Refinery Road."
+    />
+    <meta name="theme-color" content="#0b1113" />
+    <title>CAR PLANET Panipat — Pre-Owned Cars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1113;
+        --surface: #111a1c;
+        --surface-raised: #172224;
+        --text: #f4f7f2;
+        --muted: #a6b5b1;
+        --line: rgb(227 244 236 / 12%);
+        --accent: #b8f36b;
+        --accent-ink: #14200b;
+        --red: #ff766e;
+        --green: #2a7658;
+        --header: rgb(11 17 19 / 78%);
+        --shadow: 0 24px 80px rgb(0 0 0 / 24%);
+      }
+
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f6f1;
+        --surface: #fff;
+        --surface-raised: #edf1e9;
+        --text: #17201d;
+        --muted: #5e6d66;
+        --line: rgb(24 46 37 / 12%);
+        --accent: #83bf3c;
+        --accent-ink: #12200b;
+        --red: #c94f48;
+        --green: #276b4c;
+        --header: rgb(244 246 241 / 82%);
+        --shadow: 0 24px 80px rgb(37 56 43 / 10%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+        transition: background-color 220ms ease, color 220ms ease;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .topbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--header);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+      }
+
+      .brand-logo {
+        display: block;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: contain;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(18px, 3vw, 36px);
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        min-width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color 180ms ease, transform 180ms ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+
+      .theme-label {
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(690px, calc(100svh - 76px));
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(90deg, rgb(7 13 14 / 92%) 0%, rgb(7 13 14 / 70%) 48%, rgb(7 13 14 / 12%) 100%),
+          linear-gradient(0deg, rgb(7 13 14 / 35%), transparent 45%),
+          url("assets/car-planet-car-03.png")
+            center 54% / cover;
+      }
+
+      html[data-theme="light"] .hero {
+        background:
+          linear-gradient(90deg, rgb(244 246 241 / 96%) 0%, rgb(244 246 241 / 82%) 45%, rgb(244 246 241 / 12%) 100%),
+          linear-gradient(0deg, rgb(244 246 241 / 15%), transparent 45%),
+          url("assets/car-planet-car-03.png")
+            center 54% / cover;
+      }
+
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        right: -120px;
+        bottom: -230px;
+        width: 520px;
+        height: 520px;
+        border: 1px solid rgb(184 243 107 / 30%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 55px rgb(184 243 107 / 4%), 0 0 0 110px rgb(184 243 107 / 3%);
+        content: "";
+      }
+
+      .hero-content {
+        max-width: 660px;
+        padding-block: 90px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .holiday-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-left: 10px;
+        padding: 5px 10px;
+        border: 1px solid rgb(255 118 110 / 40%);
+        border-radius: 999px;
+        background: rgb(255 118 110 / 9%);
+        color: #ffb2a9;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        vertical-align: 2px;
+      }
+
+      .hero h1 {
+        max-width: 700px;
+        margin: 23px 0 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(3.4rem, 8vw, 6.7rem);
+        font-weight: 600;
+        letter-spacing: -0.085em;
+        line-height: 0.96;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero-copy {
+        max-width: 490px;
+        margin: 0;
+        color: #d4ded9;
+        font-size: clamp(1rem, 1.7vw, 1.13rem);
+      }
+
+      html[data-theme="light"] .hero-copy {
+        color: #3e4c46;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 0.89rem;
+        font-weight: 700;
+        transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .button-secondary {
+        border-color: rgb(255 255 255 / 25%);
+        background: rgb(255 255 255 / 8%);
+        color: #fff;
+        backdrop-filter: blur(8px);
+      }
+
+      html[data-theme="light"] .button-secondary {
+        border-color: rgb(23 32 29 / 24%);
+        background: rgb(255 255 255 / 40%);
+        color: var(--text);
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 47px;
+        color: #d4ded9;
+        font-size: 0.78rem;
+      }
+
+      html[data-theme="light"] .hero-note {
+        color: #3e4c46;
+      }
+
+      .snowflake {
+        position: absolute;
+        z-index: 1;
+        top: -20px;
+        color: #fff;
+        opacity: 0.7;
+        pointer-events: none;
+        animation: snowfall linear infinite;
+      }
+
+      .snowflake:nth-child(1) { left: 12%; animation-duration: 14s; animation-delay: -4s; font-size: 12px; }
+      .snowflake:nth-child(2) { left: 29%; animation-duration: 18s; animation-delay: -11s; font-size: 8px; }
+      .snowflake:nth-child(3) { left: 54%; animation-duration: 16s; animation-delay: -7s; font-size: 14px; }
+      .snowflake:nth-child(4) { left: 73%; animation-duration: 20s; animation-delay: -13s; font-size: 9px; }
+      .snowflake:nth-child(5) { left: 89%; animation-duration: 15s; animation-delay: -2s; font-size: 11px; }
+
+      @keyframes snowfall {
+        to { transform: translate3d(35px, 760px, 0) rotate(240deg); }
+      }
+
+      .intro-strip {
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .intro-inner {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .intro-inner strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .intro-accent {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .intro-accent span {
+        color: var(--red);
+      }
+
+      .section {
+        padding-block: clamp(76px, 10vw, 126px);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 40px;
+      }
+
+      .section-heading h2,
+      .holiday-copy h2 {
+        margin: 12px 0 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.3rem, 5vw, 4rem);
+        font-weight: 500;
+        letter-spacing: -0.075em;
+        line-height: 1.04;
+      }
+
+      .section-heading p {
+        max-width: 360px;
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .service-card {
+        position: relative;
+        min-height: 265px;
+        overflow: hidden;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        transition: transform 200ms ease, border-color 200ms ease, background-color 220ms ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        border-color: rgb(184 243 107 / 55%);
+      }
+
+      .service-card::after {
+        position: absolute;
+        right: -46px;
+        bottom: -76px;
+        width: 180px;
+        height: 180px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        box-shadow: 0 0 0 26px rgb(184 243 107 / 3%), 0 0 0 54px rgb(184 243 107 / 2%);
+        content: "";
+      }
+
+      .service-number {
+        display: inline-grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--accent);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 0.82rem;
+      }
+
+      .service-card h3 {
+        margin: 47px 0 9px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.45rem;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+      }
+
+      .service-card p {
+        max-width: 290px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .holiday {
+        position: relative;
+        overflow: hidden;
+        padding-block: clamp(52px, 8vw, 90px);
+        border-block: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at 80% 50%, rgb(42 118 88 / 25%), transparent 42%),
+          linear-gradient(115deg, var(--surface) 5%, #14251f 100%);
+      }
+
+      html[data-theme="light"] .holiday {
+        background:
+          radial-gradient(ellipse at 80% 50%, rgb(42 118 88 / 13%), transparent 42%),
+          linear-gradient(115deg, var(--surface) 5%, #e6efe7 100%);
+      }
+
+      .holiday-inner {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 56px;
+      }
+
+      .holiday-copy h2 {
+        max-width: 560px;
+      }
+
+      .holiday-copy p {
+        max-width: 480px;
+        margin: 20px 0 25px;
+        color: var(--muted);
+      }
+
+      .holiday-art {
+        position: relative;
+        display: grid;
+        min-height: 310px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 22px;
+        background:
+          linear-gradient(0deg, rgb(9 18 15 / 62%), transparent 74%),
+          url("assets/car-planet-location.png")
+            center / cover;
+        box-shadow: var(--shadow);
+      }
+
+      .holiday-art::before {
+        position: absolute;
+        top: -65px;
+        right: -35px;
+        width: 210px;
+        height: 210px;
+        border: 1px solid rgb(184 243 107 / 28%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 26px rgb(184 243 107 / 6%), 0 0 0 54px rgb(184 243 107 / 4%);
+        content: "";
+      }
+
+      .holiday-stamp {
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+        display: grid;
+        width: 78px;
+        height: 78px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 30%);
+        border-radius: 50%;
+        background: rgb(11 17 19 / 55%);
+        color: #fff;
+        font-size: 1.6rem;
+        backdrop-filter: blur(8px);
+      }
+
+      .footer {
+        padding-block: 28px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.79rem;
+      }
+
+      .footer-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-note span {
+        color: var(--red);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100% - 36px, 560px);
+        }
+
+        .nav {
+          min-height: 68px;
+        }
+
+        .nav-links {
+          gap: 16px;
+          font-size: 0.79rem;
+        }
+
+        .nav-links a:last-child {
+          display: none;
+        }
+
+        .theme-label {
+          display: none;
+        }
+
+        .hero {
+          min-height: 670px;
+          background-position: 62% center;
+        }
+
+        .hero-content {
+          padding-block: 76px;
+        }
+
+        .hero h1 {
+          font-size: clamp(3.4rem, 14vw, 5.2rem);
+        }
+
+        .intro-inner {
+          min-height: 70px;
+          font-size: 0.75rem;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 16px;
+          margin-bottom: 28px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card {
+          min-height: 225px;
+        }
+
+        .service-card h3 {
+          margin-top: 33px;
+        }
+
+        .holiday-inner {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .holiday-art {
+          min-height: 260px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .shell {
+          width: calc(100% - 30px);
+        }
+
+        .brand-logo {
+          width: 58px;
+          height: 58px;
+        }
+
+        .nav-links {
+          gap: 11px;
+        }
+
+        .holiday-tag {
+          margin: 10px 0 0;
+        }
+
+        .intro-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          gap: 2px;
+          padding-block: 12px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      .topbar {
+        background: var(--header);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+      }
+
+      .service-card,
+      .holiday-art,
+      .theme-toggle,
+      .button-secondary,
+      .booking-form,
+      .gallery-card {
+        border: 1px solid rgb(255 255 255 / 18%);
+        background-color: rgb(255 255 255 / 7%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), var(--shadow);
+        backdrop-filter: blur(18px) saturate(145%);
+        -webkit-backdrop-filter: blur(18px) saturate(145%);
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-card h3 {
+        margin-top: 30px;
+      }
+
+      .service-card .button {
+        align-self: flex-start;
+        min-height: 42px;
+        margin-top: auto;
+        padding-inline: 15px;
+        font-size: 0.8rem;
+      }
+
+      .service-grid {
+        align-items: stretch;
+      }
+
+      .booking-wrap {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .booking-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .booking-phones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 18px;
+      }
+
+      .booking-phones-label {
+        width: 100%;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .booking-form label {
+        display: grid;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .booking-form label:first-child,
+      .booking-form .form-actions,
+      .booking-form .booking-result,
+      .booking-form .booking-note,
+      .booking-form .instagram-link {
+        grid-column: 1 / -1;
+      }
+
+      .booking-form select,
+      .booking-form input {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgb(8 15 16 / 72%);
+        color: var(--text);
+        font: inherit;
+      }
+
+      .booking-form option {
+        background: #111a1c;
+        color: #f4f7f2;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 3px;
+      }
+
+      .booking-result {
+        min-height: 1.5em;
+        margin: 0;
+        color: var(--accent);
+        font-size: 0.86rem;
+      }
+
+      .booking-note {
+        display: none;
+        margin: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+      }
+
+      .booking-note.is-visible {
+        display: block;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .gallery-card {
+        position: relative;
+        min-height: 300px;
+        overflow: hidden;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #1d3832, #0d1719);
+      }
+
+      .gallery-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 450ms ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-card::after {
+        position: absolute;
+        inset: 25% 0 0;
+        background: linear-gradient(transparent, rgb(5 10 11 / 88%));
+        content: "";
+      }
+
+      .gallery-caption {
+        position: absolute;
+        z-index: 1;
+        right: 18px;
+        bottom: 17px;
+        left: 18px;
+        color: #fff;
+      }
+
+      .gallery-caption strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+      }
+
+      .gallery-caption span {
+        color: rgb(255 255 255 / 75%);
+        font-size: 0.78rem;
+      }
+
+      .gallery-disclaimer {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .instagram-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 760px) {
+        .booking-wrap {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .menu-toggle {
+          display: inline-grid;
+          place-items: center;
+        }
+
+        .nav {
+          position: relative;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% - 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 0;
+          padding: 8px;
+          border: 1px solid var(--line);
+          border-radius: 0 0 16px 16px;
+          background: var(--header);
+          backdrop-filter: blur(18px);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+        }
+
+        .nav-links a,
+        .nav-links a:last-child {
+          display: block;
+          padding: 11px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-card {
+          min-height: 250px;
+        }
+
+        .booking-form {
+          grid-template-columns: 1fr;
+          padding: 16px;
+        }
+
+        .booking-form label,
+        .booking-form label:first-child,
+        .booking-form .form-actions,
+        .booking-form .booking-result,
+        .booking-form .booking-note,
+        .booking-form .instagram-link {
+          grid-column: 1;
+        }
+      }
+    </style>
+    <style>
 :root {
   --bg: #090b0e;
   --surface: #12161b;
@@ -753,3 +1697,271 @@ body.cursor-hover .cursor-ring {
     transition-duration: 0.01ms !important;
   }
 }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="CAR PLANET home, Panipat">
+          <img class="brand-logo" src="assets/car-planet-logo.png" alt="" aria-hidden="true" />
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#inventory">Cars for sale</a>
+          <a href="#trade">Sell or exchange</a>
+          <a href="#location">Visit us</a>
+          <a href="tel:+919034225001">Call CAR PLANET</a>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Switch to light mode"
+        >
+          <span id="theme-icon" aria-hidden="true">☼</span>
+          <span class="theme-label" id="theme-label">Light mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content shell">
+          <div class="eyebrow">Pre-owned cars · Panipat 132103</div>
+          <h1 id="hero-title">Find your next<br /><span>great drive.</span></h1>
+          <p class="hero-copy">
+            Buy, sell, or exchange with CAR PLANET. Explore our featured cars and talk with our Panipat team for the latest details.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#inventory">Explore available cars <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#location">Find our showroom <span aria-hidden="true">⌖</span></a>
+          </div>
+          <div class="hero-points">
+            <span>✦ Sale</span>
+            <span>✦ Purchase</span>
+            <span>✦ Exchange</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="intro-strip">
+        <div class="intro-inner shell">
+          <strong>CAR PLANET · PRE-OWNED CARS</strong>
+          <span class="intro-accent"><span aria-hidden="true">✦</span> Refinery Road · Shanti Nagar · Panipat</span>
+        </div>
+      </div>
+
+      <section class="section shell" id="inventory" aria-labelledby="inventory-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Featured arrivals</div>
+            <h2 id="inventory-title">Your next car<br />could be here.</h2>
+          </div>
+          <p>Browse a few cars from CAR PLANET. Call for current availability, vehicle details, and pricing.</p>
+        </div>
+        <div class="inventory-grid">
+          <article class="car-card">
+            <div class="car-photo">
+              <span class="stock-badge">Featured car</span>
+              <img src="assets/car-planet-car-01.png" alt="Black pre-owned car available at CAR PLANET" loading="lazy" />
+            </div>
+            <div class="car-info">
+              <span class="car-index">CAR PLANET · PANIPAT</span>
+              <h3>Featured vehicle 01</h3>
+              <p>Ask us for this car’s make, model, mileage, condition, and current price.</p>
+              <a class="button button-secondary" href="tel:+919034225001">Enquire: 9034225001 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="car-card">
+            <div class="car-photo">
+              <span class="stock-badge">Featured car</span>
+              <img src="assets/car-planet-car-02.png" alt="White pre-owned car available at CAR PLANET" loading="lazy" />
+            </div>
+            <div class="car-info">
+              <span class="car-index">CAR PLANET · PANIPAT</span>
+              <h3>Featured vehicle 02</h3>
+              <p>Call our team to confirm availability and get the full vehicle details.</p>
+              <a class="button button-secondary" href="tel:+919577775532">Enquire: 9577777532 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="car-card">
+            <div class="car-photo">
+              <span class="stock-badge">Featured car</span>
+              <img src="assets/car-planet-car-03.png" alt="Dark SUV available at CAR PLANET" loading="lazy" />
+            </div>
+            <div class="car-info">
+              <span class="car-index">CAR PLANET · PANIPAT</span>
+              <h3>Featured vehicle 03</h3>
+              <p>Interested? Call for the latest stock, price, and viewing arrangements.</p>
+              <a class="button button-secondary" href="tel:+919034225001">Enquire: 9034225001 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="stock-note">Featured photos from CAR PLANET. Vehicle availability and details are confirmed directly with the showroom.</p>
+      </section>
+
+      <section class="trade-section" id="trade" aria-labelledby="trade-title">
+        <div class="trade-layout shell">
+          <div class="trade-copy">
+            <div class="eyebrow">Sale · Purchase · Exchange</div>
+            <h2 id="trade-title">A better way<br />to change gears.</h2>
+            <p>Whether you’re choosing your next car or ready to move on from your current one, start a conversation with CAR PLANET.</p>
+          </div>
+          <div class="trade-panel">
+            <p class="eyebrow">What brings you in?</p>
+            <div class="trade-options" role="group" aria-label="Choose what you need">
+              <button class="trade-option" type="button" data-intent="buy" aria-pressed="true">Buy a car</button>
+              <button class="trade-option" type="button" data-intent="sell" aria-pressed="false">Sell a car</button>
+              <button class="trade-option" type="button" data-intent="exchange" aria-pressed="false">Exchange</button>
+            </div>
+            <p class="trade-message" id="trade-message" aria-live="polite">Looking for your next car? Call us to explore current arrivals and arrange a visit.</p>
+            <div class="trade-contact">
+              <a class="button button-primary" href="tel:+919034225001">Call 9034225001</a>
+              <a class="button button-secondary" href="tel:+919577775532">Call 9577777532</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="location-section" id="location" aria-labelledby="location-title">
+        <div class="location-layout shell">
+          <figure class="location-photo">
+            <img src="assets/car-planet-location.png" alt="CAR PLANET showroom on Refinery Road, Panipat" loading="lazy" />
+            <figcaption class="location-caption">
+              <strong>Visit CAR PLANET</strong>
+              <span>Refinery Road · Shanti Nagar · Panipat</span>
+            </figcaption>
+          </figure>
+          <div class="location-copy">
+            <div class="eyebrow">Come see us in Panipat</div>
+            <h2 id="location-title">Your next drive<br />starts right here.</h2>
+            <div class="address-card">
+              <p class="address-label">CAR PLANET · SHOWROOM ADDRESS</p>
+              <p class="address-main">Refinery Road, Shanti Nagar</p>
+              <p class="address-main">Opposite Emperium Happy Homes</p>
+              <p class="address-city">Panipat 132103</p>
+            </div>
+            <a class="button button-primary map-link" href="https://maps.google.com/?q=CAR+PLANET+Refinery+Road+Shanti+Nagar+Panipat+132103" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            <div class="phone-list" aria-label="Call CAR PLANET">
+              <a class="phone-link" href="tel:+919034225001"><span>9034225001</span><span>Call to enquire ↗</span></a>
+              <a class="phone-link" href="tel:+919577775532"><span>9577777532</span><span>Call to enquire ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner shell">
+        <a class="brand" href="#top" aria-label="CAR PLANET, back to top">
+          <img class="brand-logo" src="assets/car-planet-logo.png" alt="" aria-hidden="true" />
+        </a>
+        <span>© <span id="year"></span> CAR PLANET · PANIPAT</span>
+        <span class="footer-note"><span aria-hidden="true">✦</span> Sale · Purchase · Exchange</span>
+      </div>
+    </footer>
+
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <script>
+      const page = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      const navLinks = document.getElementById("nav-links");
+      const menuToggle = document.getElementById("menu-toggle");
+      const tradeMessage = document.getElementById("trade-message");
+      const cursorRing = document.querySelector(".cursor-ring");
+      const cursorDot = document.querySelector(".cursor-dot");
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("carplanet-theme");
+      } catch {
+        savedTheme = null;
+      }
+
+      function setTheme(theme) {
+        page.dataset.theme = theme;
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        toggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+        toggle.title = `Switch to ${nextTheme} mode`;
+        icon.textContent = theme === "dark" ? "☼" : "☾";
+        label.textContent = `${nextTheme[0].toUpperCase()}${nextTheme.slice(1)} mode`;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#090b0e" : "#f3f0e9";
+      }
+
+      setTheme(savedTheme === "light" ? "light" : "dark");
+
+      toggle.addEventListener("click", () => {
+        const nextTheme = page.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        try {
+          localStorage.setItem("carplanet-theme", nextTheme);
+        } catch {
+          savedTheme = nextTheme;
+        }
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        menuToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          menuToggle.textContent = "☰";
+        }
+      });
+
+      const tradeMessages = {
+        buy: "Looking for your next car? Call us to explore current arrivals and arrange a visit.",
+        sell: "Thinking of selling? Call CAR PLANET to discuss your car and the next steps.",
+        exchange: "Ready to exchange? Call us to talk through the car you have and what you’re looking for.",
+      };
+
+      document.querySelectorAll(".trade-option").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".trade-option").forEach((option) => {
+            option.setAttribute("aria-pressed", String(option === button));
+          });
+          tradeMessage.textContent = tradeMessages[button.dataset.intent];
+        });
+      });
+
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.body.classList.add("has-custom-cursor");
+        window.addEventListener("pointermove", (event) => {
+          cursorRing.style.left = `${event.clientX}px`;
+          cursorRing.style.top = `${event.clientY}px`;
+          cursorDot.style.left = `${event.clientX}px`;
+          cursorDot.style.top = `${event.clientY}px`;
+        });
+
+        document.querySelectorAll("a, button").forEach((element) => {
+          element.addEventListener("pointerenter", () => document.body.classList.add("cursor-hover"));
+          element.addEventListener("pointerleave", () => document.body.classList.remove("cursor-hover"));
+        });
+      }
+
+      document.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "touch") return;
+        const ripple = document.createElement("span");
+        ripple.className = "touch-ripple";
+        ripple.style.left = `${event.clientX}px`;
+        ripple.style.top = `${event.clientY}px`;
+        document.body.append(ripple);
+        window.setTimeout(() => ripple.remove(), 700);
+      });
+    </script>
+  </body>
+</html>
