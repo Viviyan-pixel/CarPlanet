@@ -1697,6 +1697,46 @@ body.cursor-hover .cursor-ring {
     transition-duration: 0.01ms !important;
   }
 }
+
+.hero-brand-3d {
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 4vw, 64px);
+  display: grid;
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.88;
+  pointer-events: none;
+  text-shadow:
+    1px 1px 0 #b78935,
+    2px 2px 0 #a77a2d,
+    3px 3px 0 #946a26,
+    4px 4px 0 #805a20,
+    5px 5px 0 #684719,
+    0 0 34px rgb(228 187 97 / 24%);
+  transform: translateY(-50%);
+  transform-style: preserve-3d;
+  animation: planet-brand-float 7s ease-in-out infinite;
+}
+
+.hero-brand-3d span:last-child {
+  margin-left: 0.32em;
+}
+
+@keyframes planet-brand-float {
+  0%, 100% { transform: translateY(-50%) perspective(900px) rotateY(-16deg) rotateX(5deg); }
+  50% { transform: translateY(calc(-50% - 12px)) perspective(900px) rotateY(12deg) rotateX(-3deg); }
+}
+
+@media (max-width: 1280px) {
+  .hero-brand-3d {
+    display: none;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -1742,6 +1782,10 @@ body.cursor-hover .cursor-ring {
             <span>✦ Purchase</span>
             <span>✦ Exchange</span>
           </div>
+        </div>
+        <div class="hero-brand-3d" aria-hidden="true">
+          <span>CAR</span>
+          <span>PLANET</span>
         </div>
       </section>
 
